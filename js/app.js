@@ -377,7 +377,11 @@ function detectKind(n){ n=n.toLowerCase();
   if(n.endsWith('.apk'))return{k:'APK',i:'📱'}; if(n.endsWith('.xapk'))return{k:'XAPK',i:'📦'};
   if(n.endsWith('.apkm'))return{k:'APKM',i:'🧱'}; return{k:'未知',i:'❓'};}
 function addFiles(files){ const ul=$('#install-queue');
-  for(const f of files){ const {k,i}=detectKind(f.name); const li=document.createElement('li'); li.className='q-item'; li._file=f;
+  // 本机文件按钮的范围兜底：iOS 放开 accept、安卓 SAF 不按 accept 过滤，都在这一层挡下非安装包
+  const arr=[...files], ok=arr.filter(f=>/\.(apk|xapk|apkm|apks)$/i.test(f.name)), skipped=arr.length-ok.length;
+  if(skipped) toast(`已忽略 ${skipped} 个非安装包文件（只支持 .apk/.xapk/.apkm/.apks）`,'warn',5000);
+  if(!ok.length) return;
+  for(const f of ok){ const {k,i}=detectKind(f.name); const li=document.createElement('li'); li.className='q-item'; li._file=f;
     li.innerHTML=`<div class="q-ic">${i}</div><div class="q-main"><div class="q-name">${escapeHtml(f.name)}</div>
       <div class="q-meta">${formatBytes(f.size)} · ${k} · <span class="status">待安装</span></div><div class="q-bar"><i></i></div></div>
       <span class="badge detect">待安装</span><button class="btn primary q-install">安装</button><button class="q-x" title="移除">×</button>`;
@@ -409,6 +413,12 @@ async function installAll(){ const items=$$('#install-queue .q-item');
   for(const li of items){ const st=li.querySelector('.badge')?.textContent; if(st==='完成'||st==='安装中') continue; await installOne(li); } }
 function clearQueue(){ $('#install-queue').innerHTML=''; updateSummary(); }
 function bindInstall(){ const dz=$('#dropzone'), input=$('#file-input');
+    // 仅 iOS：WebKit 选择器不认 .apk 的 UTI，严格 accept 会整片置灰；用 octet-stream 放开，
+    // 且比 */* 少给「照片图库/拍照」两项（那俩对 apk 没用），只留「浏览文件」。
+    if (/iP(hone|ad|od)/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      input.accept = 'application/octet-stream';
+    }
   dz.addEventListener('click',e=>{ if(e.target.tagName!=='BUTTON') input.click(); });
   $('#pick-files').addEventListener('click',()=>input.click());
   input.addEventListener('change',()=>{ addFiles(input.files); input.value=''; });
