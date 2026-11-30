@@ -10,6 +10,9 @@
 | **[网页版 + 本机桥](https://www.bilibili.com/video/BV1RwsG6dEd9)** | 只在电脑上用（windows/macOS/Linux） | 双击打开桥接程序，再开网页 |
 | **[NAS / Docker 版](https://hub.docker.com/r/wukongdaily/boxadb)** 🆕 | 家里有 NAS / 软路由，想让手机平板也能随时用 | 一行 `docker run`，之后只开浏览器 |
 | **[飞牛 fnOS 原生版](https://github.com/wukongdaily/boxadb-fnos)** | 用飞牛的人 | 装 fpk或应用商店下载，从飞牛桌面点图标 |
+| **[iStoreOS 版](https://github.com/wukongdaily/boxadb-istoreos)** | 用iStoreOS软路由的人 | 装 apk/ipk 应用商店手动安装，服务菜单点盒子助手 |
+
+
 
 ## 快速开始
 电脑打开桥接程序，再打开网页，就能用了<br>
