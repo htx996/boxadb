@@ -244,16 +244,17 @@ function syncGuideTab(){
   const tab = $('#tab-guide'), panel = $('#view-guide');
   if (!tab || !panel) return;
   if (state.connected) {
+    const onGuide = !panel.classList.contains('hidden');
     tab.hidden = true;
-    if (!panel.classList.contains('hidden')) {          // 正停在引导页：切到设备信息
-      panel.classList.add('hidden');                    // 连上第一眼就看到品牌/型号/系统被填上，
-      switchTab('device');                              // 比空着的拖拽框更能证明"真的连上了"
+    if (onGuide) panel.classList.add('hidden');
+    if (!wasConnected) {                                // 只在"刚连上"这一刻切到设备信息：
+      wasConnected = true;                              // 连上第一眼就有数据，比空拖拽框更能证明连上了。
+      switchTab('device');                              // 不能每次刷状态都切，否则会把人从其他 tab 拽走
     }
-    wasConnected = true;
     return;
   }
   tab.hidden = false;
-  if (wasConnected) {                                   // 刚从"已连接"跌落：把人带回引导页
+  if (wasConnected) {                                   // 只要发生"已连接 → 断开"，必然落到新手引导
     wasConnected = false;
     switchTab('guide');
   }
@@ -276,6 +277,43 @@ function bindBridgeModal(){
   const m = $('#bridge-modal'); if(!m) return;
   $('#bridge-close').onclick = () => { m.hidden = true; };
   $('#bridge-retry').onclick = () => { m.hidden = true; doConnect(); };
+}
+
+// ── 更新日志入口（小铃铛）───────────────────────────────
+// 数据来自同域的 changelog.json（由 scripts/make-changelog.mjs 从 CHANGELOG.md 生成）。
+// 读不到、或内容为空，就整个入口不出现——不给用户留一个点了没反应的铃铛。
+let changelog = null;
+
+async function loadChangelog(){
+  const btn = $('#news-btn'); if(!btn) return;
+  let d = null;
+  try {
+    const r = await fetch('changelog.json', { cache: 'no-store' });
+    if (r.ok) d = await r.json();
+  } catch { /* 拿不到就保持隐藏 */ }
+  if (!d || !Array.isArray(d.entries) || !d.entries.length) return;
+  changelog = d;
+  btn.hidden = false;
+  const dot = $('#news-dot');
+  if (dot && state.prefs.newsSeen !== d.entries[0].date) dot.hidden = false;
+}
+
+function showNewsDialog(){
+  if (!changelog) return;
+  $('#news-body').innerHTML = changelog.entries.slice(0, 2).map(e =>
+    `<div class="news-day"><h4>${e.date}</h4><ul>${e.items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>`
+  ).join('');
+  const all = $('#news-all'); if (all && changelog.url) all.href = changelog.url;
+  $('#news-modal').hidden = false;
+  state.prefs.newsSeen = changelog.entries[0].date; savePrefs();
+  const dot = $('#news-dot'); if (dot) dot.hidden = true;
+}
+
+function bindNews(){
+  const btn = $('#news-btn'); if(!btn) return;
+  btn.onclick = showNewsDialog;
+  $('#news-close').onclick = () => { $('#news-modal').hidden = true; };
+  loadChangelog();
 }
 
 // ── 把调试端口固定回 5555：先试已存凭据自愈，不行再让用户填电视上的两屏 ──
@@ -821,7 +859,7 @@ function showInsecureDialog(){
 
 // ── 启动 ───────────────────────────────────────────────
 function boot(){
-  bindProto(); bindHeader(); bindTabs(); bindTabsNav(); bindInstall(); bindApps(); bindRemote(); bindLog(); bindNtpModal(); bindBridgeModal();
+  bindProto(); bindHeader(); bindTabs(); bindTabsNav(); bindInstall(); bindApps(); bindRemote(); bindLog(); bindNtpModal(); bindBridgeModal(); bindNews();
   renderGuide();
   renderStatus();
   if (location.search.includes('demo=1')) seedDemo();
