@@ -23,3 +23,8 @@ LICENSE
 # 临时/预览文件
 _preview-*.html
 .DS_Store
+
+# 桌面版构建残留的捆绑 Node 包（30MB 级）：Linux 镜像用 node:24-alpine 基座，
+# 不排除的话它会被 COPY 进上下文、再被 runtime.go 的 //go:embed all:embedded 编进二进制。
+embedded/node-*.gz
+embedded/node-*.version

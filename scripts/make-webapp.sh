@@ -28,12 +28,14 @@ mkdir -p webapp/assets webapp/css webapp/js
 if command -v rsync >/dev/null 2>&1; then
   # 本机：rsync 镜像同步，删掉的源文件不留陈旧副本
   rsync -a index.html webapp/index.html
+  rsync -a changelog.json changelog-docker.json webapp/
   rsync -a --delete css/ webapp/css/
   rsync -a --delete js/ webapp/js/
   rsync -a assets/logo.png webapp/assets/logo.png
 else
   # 容器：全新目录 + cp，不依赖 rsync
   cp -f index.html webapp/index.html
+  cp -f changelog.json changelog-docker.json webapp/
   for f in css js; do
     for s in $(find "$f" -type f | sort); do
       mkdir -p "webapp/$(dirname "$s")"
@@ -44,8 +46,9 @@ else
 fi
 
 # 产物自检：避免半套前端被嵌进二进制
-for f in webapp/index.html webapp/js/app.js webapp/js/tango.js webapp/js/vendor/adb.js webapp/css/style.css webapp/assets/logo.png; do
-  [ -f "$f" ] || { echo "make-webapp: 缺少 $f" >&2; exit 1; }
+# 两份 changelog 都要在：网页版读 changelog.json，NAS 版读 changelog-docker.json
+for f in webapp/index.html webapp/js/app.js webapp/js/tango.js webapp/js/vendor/adb.js webapp/css/style.css webapp/assets/logo.png webapp/changelog.json webapp/changelog-docker.json; do
+  [ -f "$f" ] || { echo "make-webapp: 缺少 $f（changelog 由 scripts/make-changelog.mjs 从 CHANGELOG*.md 生成）" >&2; exit 1; }
 done
 
 echo "webapp/ 就绪：$(find webapp -type f | wc -l | tr -d ' ') 个文件"

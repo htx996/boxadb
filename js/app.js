@@ -280,15 +280,17 @@ function bindBridgeModal(){
 }
 
 // ── 更新日志入口（小铃铛）───────────────────────────────
-// 数据来自同域的 changelog.json（由 scripts/make-changelog.mjs 从 CHANGELOG.md 生成）。
+// 数据来自同域 json（由 scripts/make-changelog.mjs 从 CHANGELOG 生成）：
+// 网页版读 changelog.json，装在 NAS 上的读 changelog-docker.json —— 两套形态的变更并不同步，各看各的。
 // 读不到、或内容为空，就整个入口不出现——不给用户留一个点了没反应的铃铛。
 let changelog = null;
 
 async function loadChangelog(){
   const btn = $('#news-btn'); if(!btn) return;
+  const file = SELF_HOSTED ? 'changelog-docker.json' : 'changelog.json';
   let d = null;
   try {
-    const r = await fetch('changelog.json', { cache: 'no-store' });
+    const r = await fetch(file, { cache: 'no-store' });
     if (r.ok) d = await r.json();
   } catch { /* 拿不到就保持隐藏 */ }
   if (!d || !Array.isArray(d.entries) || !d.entries.length) return;

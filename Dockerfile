@@ -23,6 +23,8 @@ COPY bridge.go tls.go pairproxy.go webapp_on.go webapp_off.go runtime.go ./
 # 避免镜像里嵌进陈旧前端。
 COPY scripts/make-webapp.sh ./scripts/
 COPY index.html ./
+# 两份更新日志都要进镜像：NAS 形态读 changelog-docker.json，铃铛才不会消失
+COPY changelog.json changelog-docker.json ./
 COPY css ./css
 COPY js ./js
 COPY assets/logo.png ./assets/logo.png
