@@ -236,6 +236,14 @@ async function rawTcpip(a, port) {
 // ── 底层：跑一条一次性 shell，返回文本输出 ──────────────
 // 用 subprocess（shellProtocol 优先，其次 noneProtocol），命令结束流会关闭，
 // 不会像 createSocket('shell:') 那样在某些 adbd 上不关流导致永久 await。
+// 桥是否活着：WS 建隧道失败时，用它区分「桥根本没开」和「桥在、只是设备连不上」。
+// 必须看到 /health 返回 2xx 才算活着：静态服务器对不存在的路径也会答 404，
+// 只凭「有响应」判断会把 NAS 上应用已停止误判成桥正常（/health 自首个发布就在，不存在老桥没有的情况）。
+export async function bridgeAlive() {
+  try { return (await fetch(BRIDGE_BASE + '/health', { cache: 'no-store' })).ok; }
+  catch { return false; }
+}
+
 export async function shell(cmd) {
   const a = requireAdb();
   const sp = a.subprocess?.shellProtocol;
@@ -591,6 +599,26 @@ export async function reboot(mode = '') {
 }
 
 // ── 设备信息（含 CPU / 架构 / 分辨率的取数逻辑）──────
+// 各家 ROM 的 date 输出格式不统一，这里归一成 YYYY-MM-DD；认不出来返回空串（宁可显示 —，不猜）
+const MONTH_EN = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+export function normalizeDeviceDate(raw){
+  const s = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!s || /not found|illegal|usage|bad option/i.test(s)) return '';
+  let m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);                       // 2026-12-8 / 2026-12-08
+  if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m = s.match(/(\d{4})[/.](\d{1,2})[/.](\d{1,2})/);                      // 2026/12/8
+  if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m = s.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s/);             // Sun Dec  8 15:30:12 CST 2026
+  if (m && MONTH_EN[m[1].toLowerCase()] !== undefined) {
+    const y = (s.match(/(\d{4})\s*$/) || [])[1];
+    if (y) return `${y}-${String(MONTH_EN[m[1].toLowerCase()] + 1).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;
+  }
+  m = s.match(/^([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})/);                   // Dec 8 2026
+  if (m && MONTH_EN[m[1].toLowerCase()] !== undefined)
+    return `${m[3]}-${String(MONTH_EN[m[1].toLowerCase()] + 1).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;
+  return '';
+}
+
 export async function fetchDevice(ip) {
   const gp = async k => (await shell('getprop ' + k)).trim();
   const safe = async (fn, dflt) => { try { return await fn(); } catch { return dflt; } };
@@ -651,8 +679,25 @@ export async function fetchDevice(ip) {
     if (name) gpu = name;
   }, null);
 
+  // 设备自己的日期（读盒子/电视的系统时钟，不是电脑时间）。
+  // 各家 ROM 的 date 脾气不同，所以按三种输出依次试，认不出来才显示 —。
+  let date = '—';
+  await safe(async () => {
+    let v = normalizeDeviceDate(await shell('date +%Y-%m-%d'));
+    if (!v) v = normalizeDeviceDate(await shell('date'));
+    if (!v) {                                  // 有些 date 不认 strftime：用 epoch + 设备时区自己算
+      const sec = (await shell('date +%s')).trim();
+      if (/^\d{10}$/.test(sec)) {
+        const off = ((await shell('date +%z')).trim().match(/^([+-])(\d{2})(\d{2})$/) || []);
+        const delta = off.length ? (parseInt(off[2],10)*3600 + parseInt(off[3],10)*60) * (off[1]==='-'?-1:1) : 0;
+        v = normalizeDeviceDate(new Date((Number(sec)+delta)*1000).toISOString().slice(0,10));
+      }
+    }
+    if (v) date = v;
+  }, null);
+
   return { brand, model, android: osName, cpu, arch, resolution,
-           gpu, mem, appCount, uptime, storageText, storagePct,
+           gpu, mem, appCount, uptime, date, storageText, storagePct,
            addr: `${ip}:${DEFAULT_PORT}` };
 }
 
