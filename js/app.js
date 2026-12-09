@@ -623,7 +623,8 @@ function bindInstall(){ const dz=$('#dropzone'), input=$('#file-input');
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
       input.accept = 'application/octet-stream';
     }
-  dz.addEventListener('click',e=>{ if(e.target.tagName!=='BUTTON') input.click(); });
+  // 拖拽区整体可点=打开文件选择器，但区内的按钮/链接要各自生效，不能顺带弹选择器
+  dz.addEventListener('click',e=>{ if(!e.target.closest('button,a')) input.click(); });
   $('#pick-files').addEventListener('click',()=>input.click());
   input.addEventListener('change',()=>{ addFiles(input.files); input.value=''; });
   ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag');}));

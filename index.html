@@ -100,9 +100,12 @@
 
     <!-- 安装 -->
     <section class="panel hidden" id="view-install">
-      <div class="panel-head">
-        <h2>安装应用</h2>
-        <p class="muted">拖入或选择安装包，自动识别 <code>.apk</code> / <code>.xapk</code> / <code>.apkm</code> 支持流式安装，不占盒子存储。</p>
+      <div class="panel-head has-action">
+        <div>
+          <h2>安装应用</h2>
+          <p class="muted">拖入或选择安装包，自动识别 <code>.apk</code> / <code>.xapk</code> / <code>.apkm</code> 支持流式安装，不占盒子存储。</p>
+        </div>
+        <a class="btn ghost rec-entry" href="https://wukongdaily.github.io/resources.html" target="_blank" rel="noopener">🎯 推荐安装</a>
       </div>
 
       <div class="dropzone" id="dropzone" tabindex="0">
@@ -110,6 +113,7 @@
         <p class="dz-title">把安装包拖到这里</p>
         <p class="muted">或</p>
         <button class="btn ghost" id="pick-files">选择文件</button>
+        <p class="dz-extra">手头没有安装包？去 <a href="https://wukongdaily.github.io/resources.html" target="_blank" rel="noopener">推荐安装</a> 挑现成的（含 XAPK / APKM 合集）</p>
         <input type="file" id="file-input" accept=".apk,.xapk,.apks,.apkm,application/vnd.android.package-archive" multiple hidden />
       </div>
 
