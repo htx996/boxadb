@@ -65,11 +65,11 @@ say "   ✓ /health 200"
 # ── 4) 页面与更新日志文件确实在镜像里 ────────────────────────
 say "4/4 页面资源"
 page=$(curl -s --max-time 15 "http://127.0.0.1:$PORT/")
-for k in news-btn ntpfix i-date view-guide; do
+for k in news-btn ntpfix i-date view-guide rec-entry; do
   printf '%s' "$page" | grep -q "$k" || die "首页缺少 $k（前端没打进去？）"
 done
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "http://127.0.0.1:$PORT/changelog-docker.json")
 [ "$code" = "200" ] || die "changelog-docker.json 返回 $code（NAS 版铃铛会整个不出现）"
-say "   ✓ 首页含 news-btn/ntpfix/i-date/view-guide，changelog-docker.json 200"
+say "   ✓ 首页含 news-btn/ntpfix/i-date/view-guide/rec-entry，changelog-docker.json 200"
 
 say "全部通过：$REF 可以当作发布完成"
