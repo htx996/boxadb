@@ -4,61 +4,149 @@
   "entries": [
     {
       "date": "2026-12-12",
-      "items": [
-        "新增文字输入页：把中文、长文本一次打进电视上正聚焦的输入框，不用拿遥控器一个键一个键敲。页面里内置了一个约 18 KB 的开源输入法，点「一键启用」会自动装好并切过去；有发送、粘贴并发送、清空、退格、全选，以及「搜索 / 完成 / 回车」三个动作按钮，用完可以一键恢复原来的输入法。",
-        "新增我的设备：连上任意一台会自动收录，下次点一下就切过去，不用再翻 IP。卡片显示品牌图标、机型、安卓版本；支持置顶、改名、删除，也能在弹层里直接填 IP 连新设备。",
-        "设备列表存的位置会自动判断：桥带 Node 运行时（v0.1.5 起的桌面桥接程序）就存在这台电脑的数据目录里，同一台电脑换浏览器、开无痕窗口都不用重新授权；没有则退回当前浏览器。手机和电脑共用同一份，需要 NAS / Docker 版。",
-        "统一 adb 授权：连上盒子时优先使用桥那把 adb 密钥，因此同一台电脑上各浏览器共用一把钥匙，电视只需点一次「允许 USB 调试」。桥不提供该能力时自动退回每浏览器一把，连接行为不变。",
-        "新手引导页上那颗「去连我的盒子 →」改成直接打开「我的设备」列表，不用再自己去找顶部的 IP 输入框。",
-        "「我的设备」弹层里多了一个扫描局域网：自动找出网段里已经开着调试、在 5555 上应答的盒子，点一下就连。电脑上的桥接程序升级后开箱就有，不用设任何东西；但当前已发布的 v0.1.8 还没有这个接口，旧桥会自动把按钮藏起来（不是坏了）。"
-      ]
+      "items": {
+        "zh": [
+          "新增文字输入页：把中文、长文本一次打进电视上正聚焦的输入框，不用拿遥控器一个键一个键敲。页面里内置了一个约 18 KB 的开源输入法，点「一键启用」会自动装好并切过去；有发送、粘贴并发送、清空、退格、全选，以及「搜索 / 完成 / 回车」三个动作按钮，用完可以一键恢复原来的输入法。",
+          "新增我的设备：连上任意一台会自动收录，下次点一下就切过去，不用再翻 IP。卡片显示品牌图标、机型、安卓版本；支持置顶、改名、删除，也能在弹层里直接填 IP 连新设备。",
+          "设备列表存的位置会自动判断：桥带 Node 运行时（v0.1.5 起的桌面桥接程序）就存在这台电脑的数据目录里，同一台电脑换浏览器、开无痕窗口都不用重新授权；没有则退回当前浏览器。手机和电脑共用同一份，需要 NAS / Docker 版。",
+          "统一 adb 授权：连上盒子时优先使用桥那把 adb 密钥，因此同一台电脑上各浏览器共用一把钥匙，电视只需点一次「允许 USB 调试」。桥不提供该能力时自动退回每浏览器一把，连接行为不变。",
+          "新手引导页上那颗「去连我的盒子 →」改成直接打开「我的设备」列表，不用再自己去找顶部的 IP 输入框。",
+          "「我的设备」弹层里多了一个扫描局域网：自动找出网段里已经开着调试、在 5555 上应答的盒子，点一下就连。电脑上的桥接程序升级后开箱就有，不用设任何东西；但当前已发布的 v0.1.8 还没有这个接口，旧桥会自动把按钮藏起来（不是坏了）。"
+        ],
+        "en": [
+          "New Text input page: send Chinese text or long strings straight into the field the TV is focused on, instead of pecking with a remote. A ~18 KB open-source input method is bundled — tap Enable and it installs and switches over for you. Includes Send, Paste and send, Clear, Backspace, Select all, plus Search / Done / Enter, and one tap restores your previous input method.",
+          "New My devices: any device you connect is saved automatically, so next time one tap switches to it instead of hunting for the IP. Cards show the brand logo, model and Android version; you can pin, rename, delete, or add a new IP right inside the sheet.",
+          "Where the list is stored is detected automatically: with a bridge that ships Node (desktop bridge since v0.1.5) it lives in that computer's data directory, so switching browsers or opening a private window on the same machine no longer needs re-authorization; otherwise it stays in the current browser. Sharing one list between phone and computer requires the NAS / Docker version.",
+          "Shared adb authorization: once connected, the bridge's own adb key is preferred, so all browsers on one machine share a single key and the TV asks for \"Allow USB debugging\" only once. If the bridge cannot provide it, each browser keeps its own key and nothing else changes.",
+          "The beginner guide's Connect my device → button now opens the My devices list directly, instead of making you find the IP field at the top.",
+          "Scan local network was added to the My devices sheet: it finds devices on your subnet that already have debugging on and answer on 5555, and one tap connects. On the desktop bridge it works out of the box after upgrading; the currently released bridge build has no such endpoint, so an old bridge simply hides the button (nothing is broken)."
+        ],
+        "tw": [
+          "新增文字輸入頁：把中文、長文字一次送進電視目前聚焦的輸入框，不必用遙控器一個鍵一個鍵敲。頁面內建約 18 KB 的開源輸入法，按「一鍵啟用」會自動安裝並切換過去；含傳送、貼上並傳送、清空、退格、全選，以及「搜尋 / 完成 / Enter」三個動作按鈕，用完可一鍵恢復原本輸入法。",
+          "新增我的裝置：連線任意一台會自動收錄，下次點一下就切換，不用再翻 IP。卡片顯示品牌圖示、機型與 Android 版本；可置頂、改名、刪除，也能直接在彈層輸入 IP 連線新裝置。",
+          "存放位置會自動判斷：橋自帶 Node 執行環境（v0.1.5 起的桌面橋接程式）時存在這台電腦的資料目錄，同一台電腦換瀏覽器、開無痕視窗都不必重新授權；否則退回目前瀏覽器。手機與電腦共用同一份，需要 NAS / Docker 版。",
+          "統一 adb 授權：連線後優先使用橋那把 adb 金鑰，因此同一台電腦的各瀏覽器共用一把鑰匙，電視只需按一次「允許 USB 偵錯」。橋不提供此能力時自動退回每瀏覽器一把，連線行為不變。",
+          "新手引導頁那顆「去連線我的裝置 →」改為直接開啟「我的裝置」清單，不必再自己找頂部的 IP 輸入框。",
+          "「我的裝置」彈層新增掃描區域網路：自動找出網段內已開啟偵錯、在 5555 回應的裝置，點一下即連線。電腦上的橋接程式升級後开箱即用，不必設定；但目前已發布的版本尚無此介面，舊橋會自動隱藏按鈕（不是壞了）。"
+        ]
+      }
     },
     {
       "date": "2026-12-09",
-      "items": [
-        "安装应用页新增推荐安装入口：手头没有安装包时，一键跳到资源下载页挑现成的 APK / XAPK / APKM 合集。标题右侧一个按钮，拖拽区里也有一行提示，两处都能进。",
-        "修掉一个交互冲突：在拖拽区里点这行链接，不会再顺带弹出文件选择器 —— 只打开资源页。"
-      ]
+      "items": {
+        "zh": [
+          "安装应用页新增推荐安装入口：手头没有安装包时，一键跳到资源下载页挑现成的 APK / XAPK / APKM 合集。标题右侧一个按钮，拖拽区里也有一行提示，两处都能进。",
+          "修掉一个交互冲突：在拖拽区里点这行链接，不会再顺带弹出文件选择器 —— 只打开资源页。"
+        ],
+        "en": [
+          "The Install page gained a Recommended apps entry: when you have no installer handy, one click opens the download page with ready-made APK / XAPK / APKM packs. There is a button next to the title and a line inside the drop zone — both work.",
+          "Fixed an interaction clash: clicking that link inside the drop zone no longer also opens the file picker — it just opens the resource page."
+        ],
+        "tw": [
+          "安裝應用頁新增推薦安裝入口：手邊沒有安裝包時，一鍵開啟下載頁挑選現成的 APK / XAPK / APKM 合集。標題右側有按鈕，拖曳區內也有一行提示，兩處都能進。",
+          "修掉一個互動衝突：在拖曳區點這行連結時，不會再順帶開啟檔案選擇器 —— 只開啟資源頁。"
+        ]
+      }
     },
     {
       "date": "2026-12-08",
-      "items": [
-        "新增新手引导页：第一次打开就落在这一页，把\"要在电脑上打开桥接程序\"这件事在动手之前讲清楚，不用等连接失败再猜。",
-        "设备信息新增设备日期：显示的是盒子 / 电视自己的时钟（不是电脑时间），方便一眼看出时间有没有跑偏。",
-        "遥控器页新增一键修改NTP并重启：把时间校验服务器和网络连通性探测地址改成国内可用的，改完重启一次生效。原生电视在国内常见的\"时间不对 → 系统以为没网 → 各种联网异常\"就是这个问题。",
-        "桥接程序没打开时，不再弹出\"需要配对\"这种误导提示，改成明确告诉你去打开桥接窗口，并提供「重试连接」。",
-        "连接成功后自动跳到设备信息；断开连接后必定回到新手引导页，方便照着步骤再连一次。",
-        "无线调试的说明改准确：绝大多数盒子只要打开「USB 调试」就能连，不再让人按安卓版本去猜该开哪个。"
-      ]
+      "items": {
+        "zh": [
+          "新增新手引导页：第一次打开就落在这一页，把\"要在电脑上打开桥接程序\"这件事在动手之前讲清楚，不用等连接失败再猜。",
+          "设备信息新增设备日期：显示的是盒子 / 电视自己的时钟（不是电脑时间），方便一眼看出时间有没有跑偏。",
+          "遥控器页新增一键修改NTP并重启：把时间校验服务器和网络连通性探测地址改成国内可用的，改完重启一次生效。原生电视在国内常见的\"时间不对 → 系统以为没网 → 各种联网异常\"就是这个问题。",
+          "桥接程序没打开时，不再弹出\"需要配对\"这种误导提示，改成明确告诉你去打开桥接窗口，并提供「重试连接」。",
+          "连接成功后自动跳到设备信息；断开连接后必定回到新手引导页，方便照着步骤再连一次。",
+          "无线调试的说明改准确：绝大多数盒子只要打开「USB 调试」就能连，不再让人按安卓版本去猜该开哪个。"
+        ],
+        "en": [
+          "New Guide page: first-time visitors land here, so \"you need to start the bridge app on the computer\" is explained before you try, instead of after a failure.",
+          "Device info now shows the device date: the clock on the box or TV itself (not your computer's), so a drifted clock is obvious at a glance.",
+          "The Remote page gained Fix NTP & reboot: it points the time server and the connectivity probe at addresses reachable in mainland China, then reboots once to apply. The common stock-TV chain of \"wrong clock → system thinks there is no network → various connection failures\" is exactly this.",
+          "When the bridge app is not running, the page no longer claims \"pairing required\"; it now says to open the bridge window and offers Retry.",
+          "After a successful connection the page jumps to Device info; after disconnecting it always returns to the Guide page so you can follow the steps again.",
+          "Wireless debugging wording was corrected: most boxes connect as soon as USB debugging is on, instead of making you guess which switch your Android version needs."
+        ],
+        "tw": [
+          "新增新手引導頁：第一次開啟就落在這一頁，把「要在電腦上啟動橋接程式」講在動手之前，不必等連線失敗再猜。",
+          "裝置資訊新增裝置日期：顯示裝置／電視自己的時鐘（不是電腦時間），一眼看出時間有沒有跑偏。",
+          "遙控器頁新增一鍵修改 NTP 並重新啟動：把時間校驗伺服器與網路連通性探測改成國內可用位置，寫入後重新啟動一次生效。原生電視常見的「時間不對 → 系統以為沒網路 → 各種連線異常」就是這個問題。",
+          "橋接程式未開啟時，不再跳出「需要配對」這類誤導提示，改為明確提醒你開啟橋接視窗，並提供「重試連線」。",
+          "連線成功後自動跳到裝置資訊；中斷連線後必定回到新手引導，方便照著步驟再連一次。",
+          "無線偵錯說明改得更準確：多數裝置只要開啟「USB 偵錯」就能連線，不再讓人依 Android 版本去猜該開哪個開關。"
+        ]
+      }
     },
     {
       "date": "2026-11-29",
-      "items": [
-        "修复 iPhone / iPad 上选不到安装包的问题：现在能正常选到安装包，误选的其他文件会被拦下并说明原因。"
-      ]
+      "items": {
+        "zh": [
+          "修复 iPhone / iPad 上选不到安装包的问题：现在能正常选到安装包，误选的其他文件会被拦下并说明原因。"
+        ],
+        "en": [
+          "Fixed installers not being selectable on iPhone / iPad: APK files can now be picked, and wrong file types are rejected with an explanation."
+        ],
+        "tw": [
+          "修復 iPhone / iPad 無法選擇安裝包的問題：現在可正常選取，誤選的其他檔案會被擋下並說明原因。"
+        ]
+      }
     },
     {
       "date": "2026-11-23",
-      "items": [
-        "桌面版新增 Windows ARM64 安装包（部分迷你主机、ARM 笔记本用得上）。",
-        "「自动填端口」按钮改为始终可见：查不到端口时会直接说明原因，而不是把入口藏起来让人找不到。",
-        "网页版也能做无线调试配对了（此前只有装在 NAS 上的版本可以）。",
-        "修复 Docker 镜像的一个构建问题：个别版本缺少运行所需文件，导致容器起不来。"
-      ]
+      "items": {
+        "zh": [
+          "桌面版新增 Windows ARM64 安装包（部分迷你主机、ARM 笔记本用得上）。",
+          "「自动填端口」按钮改为始终可见：查不到端口时会直接说明原因，而不是把入口藏起来让人找不到。",
+          "网页版也能做无线调试配对了（此前只有装在 NAS 上的版本可以）。",
+          "修复 Docker 镜像的一个构建问题：个别版本缺少运行所需文件，导致容器起不来。"
+        ],
+        "en": [
+          "Desktop builds now include Windows ARM64 (useful on some mini PCs and ARM laptops).",
+          "The Auto-fill port button is always visible: when no port is found it says why, instead of hiding the entry and leaving you looking for it.",
+          "The web version can do wireless debugging pairing too (previously only the NAS-hosted version could).",
+          "Fixed a Docker image build problem where some builds shipped missing runtime files, leaving the container unable to start."
+        ],
+        "tw": [
+          "桌面版新增 Windows ARM64 安裝包（部分迷你主機、ARM 筆電可用）。",
+          "「自動填入端口」按鈕改為永遠可見：查不到端口時直接說明原因，而不是把入口藏起來讓人找不到。",
+          "網頁版也能做無線偵錯配對（過去只有裝在 NAS 上的版本可以）。",
+          "修復 Docker 映像的一個建置問題：部分版本缺少執行所需檔案，導致容器無法啟動。"
+        ]
+      }
     },
     {
       "date": "2026-11-22",
-      "items": [
-        "顶部和页脚加常用入口：视频教程、Docker Hub 镜像页、项目地址，不用回 README 里翻。"
-      ]
+      "items": {
+        "zh": [
+          "顶部和页脚加常用入口：视频教程、Docker Hub 镜像页、项目地址，不用回 README 里翻。"
+        ],
+        "en": [
+          "Added quick links in the header and footer: video tutorial, Docker Hub page and the project page, so you no longer have to dig through the README."
+        ],
+        "tw": [
+          "頂欄與頁腳加入常用入口：教學影片、Docker Hub 映像頁、專案首頁，不必再回 README 翻找。"
+        ]
+      }
     },
     {
       "date": "2026-11-20",
-      "items": [
-        "新增无线调试配对界面：分两步填，能自动查端口；配对成功后端口会固定下来，以后只填 IP 就能连，重启也不用重新配。",
-        "等待电视打开「无线调试」时改成全屏倒计时提示，连上自动收起。",
-        "Docker Compose 示例改用已发布的镜像地址，避免 `docker compose up -d` 找不到镜像。"
-      ]
+      "items": {
+        "zh": [
+          "新增无线调试配对界面：分两步填，能自动查端口；配对成功后端口会固定下来，以后只填 IP 就能连，重启也不用重新配。",
+          "等待电视打开「无线调试」时改成全屏倒计时提示，连上自动收起。",
+          "Docker Compose 示例改用已发布的镜像地址，避免 `docker compose up -d` 找不到镜像。"
+        ],
+        "en": [
+          "New wireless debugging pairing UI: two steps, with automatic port lookup; after pairing the port is pinned, so later you only enter the IP and a reboot no longer means re-pairing.",
+          "Waiting for the TV to turn on wireless debugging became a full-screen countdown that closes itself once connected.",
+          "The Docker Compose example now uses the published image address, so `docker compose up -d` no longer fails to find an image."
+        ],
+        "tw": [
+          "新增無線偵錯配對介面：分兩步填寫，可自動查詢端口；配對成功後端口會固定下來，之後只填 IP 即可連線，重新開機也不必重新配對。",
+          "等待電視開啟「無線偵錯」時改為全螢幕倒數提示，連線後自動收起。",
+          "Docker Compose 範例改用已發布的映像位置，避免 `docker compose up -d` 找不到映像。"
+        ]
+      }
     }
   ]
 }

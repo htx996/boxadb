@@ -619,6 +619,15 @@ try {
     else ok(false, '本机没有可判定的物理网卡地址，用例无法成立');
   }
 
+  console.log('\n[更新日志三语言]');
+  for (const f of ['changelog.json', 'changelog-docker.json']) {
+    const d = JSON.parse(rd(f));
+    const bad = d.entries.filter((e) => !e.items || !e.items.zh || !e.items.en || !e.items.tw
+      || e.items.en.length !== e.items.zh.length || e.items.tw.length !== e.items.zh.length);
+    ok(d.entries.length >= 4 && bad.length === 0,
+      f + ' 每个日期都有中／英／繁且条数一致（' + d.entries.length + ' 个日期，异常 ' + bad.length + '）');
+  }
+
   console.log('\n[i18n 漏译护栏]');
   {
     const mod = await import(new URL('../js/i18n.js', import.meta.url).href);

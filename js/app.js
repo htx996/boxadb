@@ -325,9 +325,13 @@ async function loadChangelog(){
 
 function showNewsDialog(){
   if (!changelog) return;
-  $('#news-body').innerHTML = changelog.entries.slice(0, 2).map(e =>
-    `<div class="news-day"><h4>${e.date}</h4><ul>${e.items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>`
-  ).join('');
+  const lg = ['zh', 'en', 'tw'][langIndex()] || 'zh';
+  $('#news-body').innerHTML = changelog.entries.slice(0, 2).map(e => {
+    // 老 json 的 items 是纯数组，新的是 {zh,en,tw}：两种都吃，免得镜像与前端版本错开就白屏
+    const its = Array.isArray(e.items) ? e.items
+      : ((e.items[lg] && e.items[lg].length ? e.items[lg] : e.items.zh) || []);
+    return `<div class="news-day"><h4>${e.date}</h4><ul>${its.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>`;
+  }).join('');
   const all = $('#news-all'); if (all && changelog.url) all.href = changelog.url;
   $('#news-modal').hidden = false;
   state.prefs.newsSeen = changelog.entries[0].date; savePrefs();

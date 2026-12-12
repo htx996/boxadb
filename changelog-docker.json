@@ -4,39 +4,95 @@
   "entries": [
     {
       "date": "2026-12-12",
-      "items": [
-        "新增文字输入页：把中文、长文本一次打进电视上正聚焦的输入框，比遥控器一个键一个键敲快得多。页面内置了一个约 18 KB 的开源输入法，点「一键启用」自动装好并切过去；有发送、粘贴并发送、清空、退格、全选，以及「搜索 / 完成 / 回车」，用完可一键恢复原来的输入法。手机 / 平板上同样能用。",
-        "新增我的设备：连上任意一台会自动收录，下次点一下就切过去。卡片带品牌图标、机型和安卓版本，支持置顶、改名、删除，也能在弹层里直接填 IP 连新设备。",
-        "设备列表改存到 NAS 上（容器里的 `/data/devices.json`）：手机上连过、收录的盒子，电脑和平板打开同一个地址就能看到同一份，不再各存各的。弹层顶部会写明现在存在哪儿。",
-        "统一 adb 授权：盒子助手把自己那把 adb 密钥下发给每个浏览器共用。效果就是当初大家想要的样子 —— 一台盒子只需在电视上点一次「允许 USB 调试」，之后手机、电脑、平板都免弹授权框，不用再跑到电视前面。卷不可写时会自动退回「每个浏览器一把钥匙」，功能不会坏，只是仍要各点一次。",
-        "上面两样都落在你挂的那个 `-v boxadb-data:/data` 卷里：删卷等于列表清空 + 每台盒子重新授权一次，请保留这个卷。",
-        "「我的设备」里多了一个扫描局域网：找出你这个网段里已经开着调试、在 5555 上应答的盒子，点一下就连。它默认关闭 —— 在 compose 里加 `BRIDGE_SCAN: \"1\"` 重建容器才会出现。默认关的原因是：容器形态没有登录，开着就等于任何能打开这个页面的人都能让 NAS 扫一遍内网。打开后也只扫 NAS 自己所在的网段、只探 5555，并且 15 秒内不会重复扫。"
-      ]
+      "items": {
+        "zh": [
+          "新增文字输入页：把中文、长文本一次打进电视上正聚焦的输入框，比遥控器一个键一个键敲快得多。页面内置了一个约 18 KB 的开源输入法，点「一键启用」自动装好并切过去；有发送、粘贴并发送、清空、退格、全选，以及「搜索 / 完成 / 回车」，用完可一键恢复原来的输入法。手机 / 平板上同样能用。",
+          "新增我的设备：连上任意一台会自动收录，下次点一下就切过去。卡片带品牌图标、机型和安卓版本，支持置顶、改名、删除，也能在弹层里直接填 IP 连新设备。",
+          "设备列表改存到 NAS 上（容器里的 `/data/devices.json`）：手机上连过、收录的盒子，电脑和平板打开同一个地址就能看到同一份，不再各存各的。弹层顶部会写明现在存在哪儿。",
+          "统一 adb 授权：盒子助手把自己那把 adb 密钥下发给每个浏览器共用。效果就是当初大家想要的样子 —— 一台盒子只需在电视上点一次「允许 USB 调试」，之后手机、电脑、平板都免弹授权框，不用再跑到电视前面。卷不可写时会自动退回「每个浏览器一把钥匙」，功能不会坏，只是仍要各点一次。",
+          "上面两样都落在你挂的那个 `-v boxadb-data:/data` 卷里：删卷等于列表清空 + 每台盒子重新授权一次，请保留这个卷。",
+          "「我的设备」里多了一个扫描局域网：找出你这个网段里已经开着调试、在 5555 上应答的盒子，点一下就连。它默认关闭 —— 在 compose 里加 `BRIDGE_SCAN: \"1\"` 重建容器才会出现。默认关的原因是：容器形态没有登录，开着就等于任何能打开这个页面的人都能让 NAS 扫一遍内网。打开后也只扫 NAS 自己所在的网段、只探 5555，并且 15 秒内不会重复扫。"
+        ],
+        "en": [
+          "New Text input page: send Chinese text or long strings straight into the field the TV is focused on — far faster than pecking with a remote. A ~18 KB open-source input method is bundled; tap Enable and it installs and switches over. Includes Send, Paste and send, Clear, Backspace, Select all and Search / Done / Enter, with one tap to restore your previous input method. Works from phones and tablets too.",
+          "New My devices: anything you connect is saved, so one tap switches to it next time. Cards show the brand logo, model and Android version, and you can pin, rename, delete, or enter a new IP right in the sheet.",
+          "The device list now lives on the NAS (`/data/devices.json` inside the container): a box you connected from your phone shows up on the computer and tablet too, at the same address. The sheet header says where the list is currently stored.",
+          "Shared adb authorization: BoxADB hands its own adb key to every browser. This is what everyone asked for — each device only needs \"Allow USB debugging\" tapped once on the TV, after which phones, computers and tablets never see the prompt again. If the volume is not writable it falls back to one key per browser; nothing breaks, you just approve each browser once.",
+          "Both of the above live in the `-v boxadb-data:/data` volume: deleting that volume clears the list and forces every device to authorize again, so keep it.",
+          "Scan local network was added to My devices: it finds devices on your subnet that already have debugging on and answer on 5555, and one tap connects. It is off by default — add `BRIDGE_SCAN: \"1\"` to your compose file and recreate the container to get the button. The reason is that this form has no login, so leaving it on lets anyone who can open the page make the NAS sweep your LAN. Even when enabled it only scans the NAS's own subnet, only probes 5555, and never more than once every 15 seconds."
+        ],
+        "tw": [
+          "新增文字輸入頁：把中文、長文字一次送進電視目前聚焦的輸入框，比遙控器一個鍵一個鍵敲快得多。頁面內建約 18 KB 的開源輸入法，按「一鍵啟用」會自動安裝並切換；含傳送、貼上並傳送、清空、退格、全選，以及「搜尋 / 完成 / Enter」，用完可一鍵恢復原本輸入法。手機與平板同樣可用。",
+          "新增我的裝置：連線任意一台會自動收錄，下次點一下就切換。卡片帶品牌圖示、機型與 Android 版本，可置頂、改名、刪除，也能直接在彈層輸入 IP 連線新裝置。",
+          "裝置列表改存到 NAS 上（容器內的 `/data/devices.json`）：在手機連線並收錄過的裝置，電腦與平板開啟同一個位置就能看到同一份，不再各存各的。彈層上方會標示目前存放在哪裡。",
+          "統一 adb 授權：盒子助手把自己那把 adb 金鑰下发給每個瀏覽器共用。效果正是大家當初要的 —— 每台裝置只需在電視上按一次「允許 USB 偵錯」，之後手機、電腦、平板都不再彈授權框，不必再跑到電視前面。卷不可寫時會自動退回「每個瀏覽器一把鑰匙」，功能不會壞，只是各需按一次。",
+          "以上兩樣都在你掛載的 `-v boxadb-data:/data` 卷裡：刪卷等於列表清空 + 每台裝置重新授權一次，請保留這個卷。",
+          "「我的裝置」新增掃描區域網路：找出你這個網段內已開啟偵錯、在 5555 回應的裝置，點一下即連線。它預設關閉 —— 需要在 compose 加入 `BRIDGE_SCAN: \"1\"` 並重建容器才會出現。預設關的原因是容器形態沒有登入，開啟後等於任何能連到這個頁面的人都能讓 NAS 掃一遍內網。開啟後也只掃 NAS 自己所在網段、只探 5555，且 15 秒內不會重複掃。"
+        ]
+      }
     },
     {
       "date": "2026-12-09",
-      "items": [
-        "安装应用页新增推荐安装入口：手头没有安装包时，一键跳到资源下载页挑现成的 APK / XAPK / APKM 合集。标题右侧一个按钮，拖拽区里也有一行提示，两处都能进。",
-        "修掉一个交互冲突：在拖拽区里点这行链接，不会再顺带弹出文件选择器 —— 只打开资源页。"
-      ]
+      "items": {
+        "zh": [
+          "安装应用页新增推荐安装入口：手头没有安装包时，一键跳到资源下载页挑现成的 APK / XAPK / APKM 合集。标题右侧一个按钮，拖拽区里也有一行提示，两处都能进。",
+          "修掉一个交互冲突：在拖拽区里点这行链接，不会再顺带弹出文件选择器 —— 只打开资源页。"
+        ],
+        "en": [
+          "The Install page gained a Recommended apps entry: with no installer at hand, one click opens the download page with ready-made APK / XAPK / APKM packs. There is a button beside the title and a line inside the drop zone — both work.",
+          "Fixed an interaction clash: clicking that link in the drop zone no longer also opens the file picker — it just opens the resource page."
+        ],
+        "tw": [
+          "安裝應用頁新增推薦安裝入口：手邊沒有安裝包時，一鍵開啟下載頁挑選現成的 APK / XAPK / APKM 合集。標題右側有按鈕，拖曳區內也有一行提示，兩處都能進。",
+          "修掉一個互動衝突：在拖曳區點這行連結時不會再順帶開啟檔案選擇器 —— 只開啟資源頁。"
+        ]
+      }
     },
     {
       "date": "2026-12-08",
-      "items": [
-        "新增新手引导页：未连接时打开就是这个页面，讲的是 NAS 版怎么连上第一台设备 —— 不需要在电脑上装任何东西，只要电视开调试、填盒子 IP。",
-        "设备信息新增设备日期：显示盒子 / 电视自己的时钟（不是 NAS 或电脑时间），方便一眼看出时间有没有跑偏。",
-        "遥控器页新增一键修改NTP并重启：把时间校验服务器和网络连通性探测地址改成国内可用的，改完重启一次生效。原生电视在国内常见的\"时间不对 → 系统以为没网 → 各种联网异常\"就是这个问题。",
-        "连不上时的提示分清了：",
-        "顶栏新增更新日志小铃铛，NAS 版读的就是这一份日志。",
-        "连接成功后自动跳到设备信息；断开连接后必定回到新手引导页。",
-        "无线调试的说明改准确：绝大多数盒子只要打开「USB 调试」就能连，不再让人按安卓版本去猜。"
-      ]
+      "items": {
+        "zh": [
+          "新增新手引导页：未连接时打开就是这个页面，讲的是 NAS 版怎么连上第一台设备 —— 不需要在电脑上装任何东西，只要电视开调试、填盒子 IP。",
+          "设备信息新增设备日期：显示盒子 / 电视自己的时钟（不是 NAS 或电脑时间），方便一眼看出时间有没有跑偏。",
+          "遥控器页新增一键修改NTP并重启：把时间校验服务器和网络连通性探测地址改成国内可用的，改完重启一次生效。原生电视在国内常见的\"时间不对 → 系统以为没网 → 各种联网异常\"就是这个问题。",
+          "连不上时的提示分清了：（容器里的服务没在跑 → 直接告诉你去 NAS 的应用中心 / `docker ps` 看状态，不再误导你去做配对；）（服务在跑但盒子端口没应答 → 才走端口与配对引导。）",
+          "顶栏新增更新日志小铃铛，NAS 版读的就是这一份日志。",
+          "连接成功后自动跳到设备信息；断开连接后必定回到新手引导页。",
+          "无线调试的说明改准确：绝大多数盒子只要打开「USB 调试」就能连，不再让人按安卓版本去猜。"
+        ],
+        "en": [
+          "New Guide page: while disconnected this is what you land on, and it explains how the NAS version connects to its first device — nothing to install on a computer, just enable debugging on the TV and enter the IP.",
+          "Device info now shows the device date: the clock on the box or TV itself (not the NAS or your computer), so drift is obvious at a glance.",
+          "The Remote page gained Fix NTP & reboot: it points the time server and connectivity probe at addresses reachable in mainland China, then needs one reboot to apply. The stock-TV chain \"wrong clock → system thinks there is no network → various connection failures\" is exactly this.",
+          "Connection failures are now told apart:（the service in the container is not running → you are sent to the NAS app center or `docker ps` instead of being pushed into pairing;）（the service runs but the device port does not answer → only then does the port / pairing guidance appear.）",
+          "The header gained a changelog bell, and this is the file the NAS version reads.",
+          "After connecting you land on Device info; after disconnecting you always return to the Guide page.",
+          "Wireless debugging wording corrected: most boxes connect as soon as \"USB debugging\" is on, instead of making you guess by Android version."
+        ],
+        "tw": [
+          "新增新手引導頁：未連線時開啟就是這一頁，說明 NAS 版如何連線第一台裝置 —— 不需要在電腦裝任何東西，只要電視開啟偵錯、輸入裝置 IP。",
+          "裝置資訊新增裝置日期：顯示裝置／電視自己的時鐘（不是 NAS 或電腦時間），方便一眼看出時間有沒有跑偏。",
+          "遙控器頁新增一鍵修改 NTP 並重新啟動：把時間校驗伺服器與網路連通性探測改成國內可用位置，寫入後重新啟動一次生效。原生電視常見的「時間不對 → 系統以為沒網路 → 各種連線異常」就是這個問題。",
+          "連不上時的提示已區分：（容器內服務沒有在跑 → 直接請你去 NAS 應用中心或 `docker ps` 檢視狀態，不再誤導你去配對；）（服務在跑但裝置端口沒回應 → 才會進入端口與配對引導。）",
+          "頂欄新增更新記錄小鈴鐺，NAS 版讀的就是這一份。",
+          "連線成功後自動跳到裝置資訊；中斷連線後必定回到新手引導。",
+          "無線偵錯說明改得更準確：多數裝置只要開啟「USB 偵錯」就能連線，不再讓人依 Android 版本去猜。"
+        ]
+      }
     },
     {
       "date": "2026-11-29",
-      "items": [
-        "修复 iPhone / iPad 上选不到安装包的问题：现在能正常选到安装包，误选的其他文件会被拦下并说明原因。"
-      ]
+      "items": {
+        "zh": [
+          "修复 iPhone / iPad 上选不到安装包的问题：现在能正常选到安装包，误选的其他文件会被拦下并说明原因。"
+        ],
+        "en": [
+          "Fixed installers not being selectable on iPhone / iPad: APKs can now be picked, and other file types are rejected with an explanation."
+        ],
+        "tw": [
+          "修復 iPhone / iPad 無法選擇安裝包的問題：現在可正常選取，誤選的其他檔案會被擋下並說明原因。"
+        ]
+      }
     }
   ]
 }
