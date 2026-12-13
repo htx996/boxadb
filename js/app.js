@@ -1179,17 +1179,42 @@ function setLangTo(i){
   state.prefs.lang = i; savePrefs();
   applyLang();
 }
+// ── 界面主题（🌐 菜单里的「主题」一节）──
+// 'default' 不落 data-theme（走 :root 的深色现状）；'system' 跟随 prefers-color-scheme。
+function themeId(){ return state.prefs.theme || 'default'; }
+function applyTheme(id){
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  let real = id;
+  if (real === 'system') real = (mq && mq.matches) ? 'light' : 'default';
+  if (real === 'default') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = real;
+}
+function setThemeTo(id){
+  state.prefs.theme = id; savePrefs();
+  applyTheme(id); renderThemeMenu();
+}
+function renderThemeMenu(){
+  document.querySelectorAll('#lang-menu [data-theme]').forEach((el) => {
+    const ck = el.querySelector('.lang-ck'); if (!ck) return;
+    ck.textContent = el.dataset.theme === themeId() ? '✓' : '';
+  });
+}
 function bindLang(){
   const btn = $('#lang-btn'), menu = $('#lang-menu');
   if (!btn || !menu) return;
   btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; });
   menu.addEventListener('click', (e) => {
+    const th = e.target.closest('[data-theme]');
+    if (th) { setThemeTo(th.dataset.theme); menu.hidden = true; return; }
     const it = e.target.closest('[data-lang]'); if (!it) return;
     setLangTo(Number(it.dataset.lang));
     menu.hidden = true;
   });
   document.addEventListener('click', () => { menu.hidden = true; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.hidden = true; });
+  // 选了「跟随系统」时，系统切换深浅要立刻跟着换
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (themeId() === 'system') applyTheme('system'); });
 }
 
 // ── 外网访问口令 ──────────────────────────────────────────
@@ -1473,6 +1498,7 @@ function showInsecureDialog(){
 function boot(){
   bindProto(); bindHeader();          // 语言存在 state.prefs 里，而 prefs 是 bindHeader 读的，必须在它之后
   initLang(state.prefs.lang); bindLang();
+  applyTheme(state.prefs.theme || 'default'); renderThemeMenu();
   bindTabs(); bindTabsNav(); bindInstall(); bindApps(); bindRemote(); bindLog(); bindNtpModal(); bindBridgeModal(); bindNews(); bindDevices(); bindTextTab(); bindGate();
   applyLang();            // 静态文案先按当前语言刷一遍，再渲染动态部分
   loadDevices();          // 同样要在 bindHeader 之后：设备列表读的是 state.prefs.devices
