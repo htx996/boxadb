@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-13",
   "url": "https://github.com/wukongdaily/boxadb/blob/main/CHANGELOG.md",
   "entries": [
+    {
+      "date": "2026-12-13",
+      "items": {
+        "zh": [
+          "新增界面主题：顶栏 🌐 菜单里多了「主题」一节，共 7 种配色——默认（黑底）、浅色、纸墨暖、青花瓷、松烟绿、天青、蜜杏，另有「跟随系统」可随系统的浅色模式自动切换。选择记在当前浏览器里，点哪套立刻生效。"
+        ],
+        "en": [
+          "New interface themes: the 🌐 menu now has a Theme section with seven looks — Default (dark), Light, Paper & Ink, Porcelain Blue, Pine Smoke, Sky Cyan, Honey Apricot — plus Follow system, which switches along with your OS light mode. Your pick is remembered in this browser and applies instantly."
+        ],
+        "tw": [
+          "新增介面主題：頂欄 🌐 選單多了「主題」一節，共 7 種配色——預設（黑底）、淺色、紙墨暖、青花瓷、松煙綠、天青、蜜杏，另有「跟隨系統」可隨系統的淺色模式自動切換。選擇會記在目前瀏覽器裡，點哪套立刻生效。"
+        ]
+      }
+    },
     {
       "date": "2026-12-12",
       "items": {

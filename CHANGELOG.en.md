@@ -3,6 +3,10 @@
 English mirror of `CHANGELOG.md`, kept date-by-date. If a date or bullet is missing here,
 the UI falls back to the Chinese text — so add both when you add a release note.
 
+## 2026-12-13
+
+- New **interface themes**: the 🌐 menu now has a Theme section with seven looks — Default (dark), Light, Paper & Ink, Porcelain Blue, Pine Smoke, Sky Cyan, Honey Apricot — plus Follow system, which switches along with your OS light mode. Your pick is remembered in this browser and applies instantly.
+
 ## 2026-12-12
 
 - New **Text input** page: send Chinese text or long strings straight into the field the TV is focused on, instead of pecking with a remote. A ~18 KB open-source input method is bundled — tap Enable and it installs and switches over for you. Includes Send, Paste and send, Clear, Backspace, Select all, plus Search / Done / Enter, and one tap restores your previous input method.
