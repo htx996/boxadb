@@ -1204,7 +1204,9 @@ function bindLang(){
   if (!btn || !menu) return;
   btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; });
   menu.addEventListener('click', (e) => {
-    const th = e.target.closest('[data-theme]');
+    // 必须认类名而不是 [data-theme]：主题激活后 <html> 自己就带 data-theme，
+    // closest 会一路向上命中它，把点语言项误判成点主题项（切语言失效的真因）
+    const th = e.target.closest('.theme-mi');
     if (th) { setThemeTo(th.dataset.theme); menu.hidden = true; return; }
     const it = e.target.closest('[data-lang]'); if (!it) return;
     setLangTo(Number(it.dataset.lang));
