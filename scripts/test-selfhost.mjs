@@ -644,6 +644,20 @@ try {
     ok(twSame.length <= 12, `繁体不是简单照抄简体（长句同形 ${twSame.length} 条）`);
   }
 
+  console.log('\n[主题护栏]');
+  {
+    const css = rd('css/style.css');
+    ok((css.match(/^html\[data-theme="/gm) || []).length === 6 && !/^\[data-theme="/m.test(css),
+      '主题块只作用于 <html>（裸 [data-theme] 会命中菜单项自身，把主题色套到选项文字上）');
+    const app = rd('js/app.js');
+    ok(app.includes("closest('.theme-mi')") && !app.includes("closest('[data-theme]')"),
+      "主题点击按 .theme-mi 类匹配（按 [data-theme] 属性会在主题激活后误吞语言切换）");
+    const dict2 = (await import(new URL('../js/i18n.js', import.meta.url).href)).DICT;
+    const thKeys = Object.keys(dict2).filter((k) => k.startsWith('th.'));
+    ok(thKeys.length >= 9 && thKeys.every((k) => dict2[k].length === 3 && dict2[k].every((v) => String(v).trim())),
+      `主题菜单文案齐三语言（${thKeys.length} 个 th.* 键）`);
+  }
+
   console.log('\n[跨端：设备列表存卷 + 统一 adb 钥匙]');
   // 带 sidecar 才算有这两条接口；没有就 404，前端必须退回本机存储
   const P_SHARED = 18783;
