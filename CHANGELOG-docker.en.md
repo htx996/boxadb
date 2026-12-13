@@ -3,6 +3,13 @@
 English mirror of `CHANGELOG-docker.md`, kept date-by-date. Missing dates or bullets fall back
 to the Chinese text in the UI, so update both together.
 
+## 2026-12-13
+
+- The interface now speaks **three languages** — Simplified, Traditional and English — following your phone or computer's system language, with a manual switch in the 🌐 menu.
+- New **interface themes**: seven looks (Default dark, Light, Paper & Ink, Porcelain Blue, Pine Smoke, Sky Cyan, Honey Apricot) plus Follow system, all in the 🌐 menu; your pick is remembered in this browser.
+- **Slimmer header**: the Bilibili icon and the BoxADB subtitle are gone — language and themes now live behind one 🌐 button, and nothing wraps on narrow phone screens.
+- The update bell shows release notes in all three languages too, falling back to Chinese when a line is missing.
+
 ## 2026-12-12
 
 - New **Text input** page: send Chinese text or long strings straight into the field the TV is focused on — far faster than pecking with a remote. A ~18 KB open-source input method is bundled; tap Enable and it installs and switches over. Includes Send, Paste and send, Clear, Backspace, Select all and Search / Done / Enter, with one tap to restore your previous input method. Works from phones and tablets too.

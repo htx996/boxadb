@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-13",
   "url": "https://github.com/wukongdaily/boxadb/blob/main/CHANGELOG-docker.md",
   "entries": [
+    {
+      "date": "2026-12-13",
+      "items": {
+        "zh": [
+          "界面提供三种语言：简体 / 繁体 / 英文，自动跟随手机或电脑的系统语言，也可以在顶栏 🌐 里手动切换。",
+          "新增界面主题：7 种配色——默认（黑底）、浅色、纸墨暖、青花瓷、松烟绿、天青、蜜杏，外加「跟随系统」；入口同样在 🌐 菜单，选一次记在当前浏览器。",
+          "顶栏精简：去掉了 B 站图标和「BoxADB」副标，语言与主题集中到一颗 🌐 图标里，手机窄屏不再挤。",
+          "铃铛里的更新日志也分三语言显示，缺译文时自动退回中文。"
+        ],
+        "en": [
+          "The interface now speaks three languages — Simplified, Traditional and English — following your phone or computer's system language, with a manual switch in the 🌐 menu.",
+          "New interface themes: seven looks (Default dark, Light, Paper & Ink, Porcelain Blue, Pine Smoke, Sky Cyan, Honey Apricot) plus Follow system, all in the 🌐 menu; your pick is remembered in this browser.",
+          "Slimmer header: the Bilibili icon and the BoxADB subtitle are gone — language and themes now live behind one 🌐 button, and nothing wraps on narrow phone screens.",
+          "The update bell shows release notes in all three languages too, falling back to Chinese when a line is missing."
+        ],
+        "tw": [
+          "介面提供三種語言：簡體、繁體、英文，自動跟隨手機或電腦的系統語言，也可以在頂欄 🌐 裡手動切換。",
+          "新增介面主題：7 種配色——預設（黑底）、淺色、紙墨暖、青花瓷、松煙綠、天青、蜜杏，外加「跟隨系統」；入口同樣在 🌐 選單，選一次記在目前瀏覽器。",
+          "頂欄精簡：移除 B 站圖示與「BoxADB」副標，語言與主題集中到一顆 🌐 圖示，手機窄屏不再擠。",
+          "鈴鐺裡的更新記錄也分三語言顯示，缺譯文時自動退回中文。"
+        ]
+      }
+    },
     {
       "date": "2026-12-12",
       "items": {
