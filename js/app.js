@@ -1182,7 +1182,7 @@ function setLangTo(i){
 }
 // ── 界面主题（🌐 菜单里的「主题」一节）──
 // 'default' 不落 data-theme（走 :root 的深色现状）；'system' 跟随 prefers-color-scheme。
-function themeId(){ return state.prefs.theme || 'default'; }
+function themeId(){ return state.prefs.theme || 'system'; }
 function applyTheme(id){
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   let real = id;
@@ -1501,7 +1501,7 @@ function showInsecureDialog(){
 function boot(){
   bindProto(); bindHeader();          // 语言存在 state.prefs 里，而 prefs 是 bindHeader 读的，必须在它之后
   initLang(state.prefs.lang); bindLang();
-  applyTheme(state.prefs.theme || 'default'); renderThemeMenu();
+  applyTheme(state.prefs.theme || 'system'); renderThemeMenu();
   bindTabs(); bindTabsNav(); bindInstall(); bindApps(); bindRemote(); bindLog(); bindNtpModal(); bindBridgeModal(); bindNews(); bindDevices(); bindTextTab(); bindGate();
   applyLang();            // 静态文案先按当前语言刷一遍，再渲染动态部分
   loadDevices();          // 同样要在 bindHeader 之后：设备列表读的是 state.prefs.devices
