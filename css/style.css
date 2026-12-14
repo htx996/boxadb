@@ -303,7 +303,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-ring)}
 .app-ic-img{width:100%;height:100%;object-fit:contain;padding:2px;box-sizing:border-box;display:block;border-radius:10px}
 .app-info{min-width:0;flex:1}
 .app-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.app-pkg{font-size:12px;color:var(--muted);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-pkg{font-size:12px;color:var(--muted);font-family:var(--mono);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;line-height:1.35}
 .app-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .mini{font-size:12.5px;padding:7px 8px;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);color:var(--text);cursor:pointer;text-align:center}
 .mini:hover{border-color:var(--accent)}
