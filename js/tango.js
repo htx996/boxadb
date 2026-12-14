@@ -379,6 +379,20 @@ export async function shell(cmd) {
   }
 }
 
+// 容错版 collect：流被 error('Socket closed') 打断时，保留已读到的部分而不是抛错。
+async function collectTolerant(readable) {
+  const r = readable.getReader(); const parts = [];
+  for (;;) {
+    let step;
+    try { step = await r.read(); } catch { break; }
+    if (step.done) break;
+    parts.push(step.value);
+  }
+  const size = parts.reduce((s, c) => s + c.length, 0);
+  const out = new Uint8Array(size); let p = 0; for (const c of parts) { out.set(c, p); p += c.length; }
+  return out;
+}
+
 async function collect(readable) {
   const r = readable.getReader(); const parts = [];
   for (;;) { const { value, done } = await r.read(); if (done) break; parts.push(value); }
@@ -433,12 +447,23 @@ export async function enableApp(pkg) {
 async function shellWriteBytes(cmd, bytes) {
   const a = requireAdb();
   const sock = await a.createSocket('exec:' + cmd);
+  let writeErr = null;
   try {
     const w = sock.writable.getWriter();
     await w.write(bytes);
     try { await w.close(); } catch {}
-    const out = await collect(sock.readable);
-    return new TextDecoder().decode(out);
+  } catch (e) {
+    // 常见竞态：设备读满 `-S N` 声明的字节后立即回 Success 并关闭该流，
+    // 最后一个 WRTE 的 OKAY 被 CLSE 抢先 → adb.js 抛 "Socket closed"。
+    // 这并不代表写入失败，稍后用设备回传的 "Success" 判定。
+    writeErr = e;
+  }
+  try {
+    // 即便流被打断，也把设备已回传的 stdout 尽量读出来（Success / 具体错误）
+    const text = new TextDecoder().decode(await collectTolerant(sock.readable));
+    if (/Success/i.test(text)) return text;   // 设备确认收到全部字节 → 忽略尾部关闭竞态
+    if (writeErr) throw writeErr;             // 没拿到成功确认且写入确实出错 → 真实失败（多为传输中断）
+    return text;
   } finally { try { await sock.close(); } catch {} }
 }
 
@@ -583,6 +608,11 @@ export async function installFile(file, onProgress) {
     return await legacyInstall(apks[0], tick, total);
   }
 
+  // 大单包（>8MB、无 obb）：改走 sync 推送 + pm install（绕开会卡住的 install-write 会话流），带停滞重试。
+  if (apks.length === 1 && !obbs.length && apks[0].bytes.length > LARGE_APK_BYTES) {
+    return await installViaPush(apks[0], onProgress, total);
+  }
+
   const create = await shell('pm install-create -r');
   const m = create.match(/\[(\d+)\]/);
   if (!m) throw new Error(friendlyInstallError('创建安装会话失败：' + create.trim()));
@@ -601,6 +631,7 @@ export async function installFile(file, onProgress) {
       await pushBytes(`${dir}/${o.name}`, o.bytes);
       tick(o.bytes.length);
     }
+    onProgress && onProgress(total, total, 'install');   // 写入完成 → 提交安装（可能偏慢）
     const commit = await shell(`pm install-commit ${sid}`);
     if (fail(commit)) throw new Error(friendlyInstallError('提交安装失败：' + commit.trim()));
     onProgress && onProgress(total, total);
@@ -620,6 +651,69 @@ async function legacyInstall(apk, tick) {
     const r = await shell(`pm install -r '${tmp}'`);
     if (!/Success/i.test(r)) throw new Error(friendlyInstallError('安装失败：' + (r || '').trim()));
     return (apk.name || '包') + ' 安装完成';
+  } finally {
+    try { await shell(`rm -f '${tmp}'`); } catch {}
+  }
+}
+
+// ── 大 apk 稳妥安装：sync 分块推送到 /data/local/tmp + pm install -r，带「停滞看门狗 + 重试」──
+// 为什么：pm install-write 会话流（exec: 一路 stdin 灌整包）在部分老 adbd / 高延迟链路上
+// 会卡住（每包等 OKAY，一次不回就永久吊死 → Socket closed）。sync 是另一条通道、另一套确认，
+// 且这里按块喂、块间检测有无进展，卡住就断开重推（最多 3 次）。小文件仍走原会话路径。
+const PUSH_CHUNK = 1024 * 1024;   // 每次喂给 sync 1MB
+const PUSH_STALL_MS = 20000;      // 20s 无进展判为卡死
+const PUSH_RETRIES = 3;
+const LARGE_APK_BYTES = 8 * 1024 * 1024;
+
+// 分块喂 sync，并用看门狗监控「喂进去的字节数」是否还在涨；不涨就 dispose 打断，抛出 STALL。
+async function pushBytesGuarded(path, bytes, onFed) {
+  const a = requireAdb();
+  const sync = await a.sync();
+  let off = 0, lastOff = -1, lastMove = Date.now(), aborted = null;
+  const timer = setInterval(() => {
+    if (off !== lastOff) { lastOff = off; lastMove = Date.now(); }
+    else if (Date.now() - lastMove > PUSH_STALL_MS) {
+      aborted = new Error('STALL');
+      try { sync.dispose(); } catch {}
+    }
+  }, 1000);
+  try {
+    const rs = new ReadableStream({
+      pull(c) {
+        if (aborted) { c.error(aborted); return; }
+        if (off >= bytes.length) { c.close(); return; }
+        const slice = bytes.subarray(off, Math.min(off + PUSH_CHUNK, bytes.length));
+        off += slice.length;
+        c.enqueue(slice);
+        onFed && onFed(off);
+      }
+    });
+    await sync.write({ filename: path, file: rs, permission: 0o644, mtime: Math.floor(Date.now() / 1000) });
+    if (off < bytes.length) throw new Error('STALL');   // 没喂完就结束了 = 被卡断
+  } finally {
+    clearInterval(timer);
+    try { await sync.dispose(); } catch {}
+  }
+}
+
+async function installViaPush(apk, onProgress, total) {
+  const tmp = `/data/local/tmp/boxadb-${Date.now()}.apk`;
+  let lastErr;
+  try {
+    for (let i = 0; i < PUSH_RETRIES; i++) {
+      try {
+        await pushBytesGuarded(tmp, apk.bytes, (fed) => onProgress && onProgress(Math.min(fed, total), total, 'transfer'));
+        onProgress && onProgress(total, total, 'install');   // 传输完成 → 进入安装（校验/优化，可能偏慢）
+        const r = await shell(`pm install -r '${tmp}'`);
+        if (!/Success/i.test(r)) throw new Error(friendlyInstallError('安装失败：' + (r || '').trim()));
+        return (apk.name || '包') + ' 安装完成';
+      } catch (e) {
+        lastErr = e;
+        try { await shell(`rm -f '${tmp}'`); } catch {}
+        if (i < PUSH_RETRIES - 1) await new Promise(r => setTimeout(r, 600));
+      }
+    }
+    throw lastErr;
   } finally {
     try { await shell(`rm -f '${tmp}'`); } catch {}
   }

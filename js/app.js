@@ -636,9 +636,10 @@ async function installOne(li){
   li._installing=true; btn.disabled=true; badge.className='badge detect'; badge.textContent=t('in.installing'); status.textContent=t('in.preparing'); bar.style.width='0';
   try{
     const T=await tango();
-    await T.installFile(file,(done,total)=>{ const p=Math.min(99,Math.round(done/((total||file.size)||1)*100)); bar.style.width=p+'%'; status.textContent=p+'%'; });
+    await T.installFile(file,(done,total,stage)=>{ if(stage==='install'){ bar.classList.add('busy'); bar.style.width='96%'; status.textContent=t('in.installing'); return; } const p=Math.min(90,Math.round(done/((total||file.size)||1)*100)); bar.style.width=p+'%'; status.textContent=p+'%'; });
+    bar.classList.remove('busy');
     badge.className='badge ok'; badge.textContent=t('in.done'); bar.style.width='100%'; status.textContent=t('in.installed'); toast(t('in.installed')+'：'+file.name);
-  }catch(err){ badge.className='badge err'; badge.textContent=t('in.failed'); status.textContent=err.message; toast(t('in.failTo')+err.message,'err',4200); }
+  }catch(err){ bar.classList.remove('busy'); badge.className='badge err'; badge.textContent=t('in.failed'); status.textContent=err.message; toast(t('in.failTo')+err.message,'err',4200); }
   finally{ li._installing=false; btn.disabled=false; updateSummary(); }
 }
 async function installAll(){ const items=$$('#install-queue .q-item');
